@@ -45,8 +45,10 @@
 
 ## セットアップ
 
-1. `企業分析_新_開発中.json` を n8n にインポートする
+1. `company-research-automation.json` を n8n にインポートする
 2. 認証情報を各自のものに設定する（Anthropic API／Tavily／Google Sheets）
+   - 公開用に認証情報のIDは `REPLACE_WITH_YOUR_CREDENTIAL` に置き換えてあります。インポート後、各ノードで自分の認証情報を選び直してください
+   - APIキーはノードに直接書かず、必ずn8nの認証情報（Credentials）に登録してください。書き出したJSONにキーが残るのを防げます
 3. 「Append or update row in sheet」ノードの **Document** を、自分のGoogleスプレッドシートに設定する（公開用にIDは伏せてあります）
 4. 「①企業提案」ノードのプロンプト内のガクチカ・志向を、自分の内容に書き換える
 5. 手動実行する
