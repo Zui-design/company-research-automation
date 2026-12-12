@@ -1,31 +1,31 @@
-# Common Patterns
+# よく使うパターン
 
-## Skeleton Projects
+## ひな形プロジェクト
 
-When implementing new functionality:
-1. Search for battle-tested skeleton projects
-2. Use parallel agents to evaluate options:
-   - Security assessment
-   - Extensibility analysis
-   - Relevance scoring
-   - Implementation planning
-3. Clone best match as foundation
-4. Iterate within proven structure
+新しい機能を実装するとき：
+1. 実績のあるひな形プロジェクトを探す
+2. エージェントを並列で使って候補を評価する
+   - セキュリティの評価
+   - 拡張しやすさの分析
+   - 目的との合致度の採点
+   - 実装計画
+3. 最も合うものを複製して土台にする
+4. 実績のある構成の中で改良を重ねる
 
-## Design Patterns
+## 設計パターン
 
-### Repository Pattern
+### リポジトリパターン
 
-Encapsulate data access behind a consistent interface:
-- Define standard operations: findAll, findById, create, update, delete
-- Concrete implementations handle storage details (database, API, file, etc.)
-- Business logic depends on the abstract interface, not the storage mechanism
-- Enables easy swapping of data sources and simplifies testing with mocks
+データへのアクセスを、決まった形のインターフェースの裏に隠します。
+- 標準の操作を定義する：findAll、findById、create、update、delete
+- 保存方法の詳細（データベース、API、ファイルなど）は具体的な実装が受け持つ
+- 業務ロジックは保存の仕組みではなく、抽象的なインターフェースに依存する
+- データの取得元を簡単に差し替えられ、モックを使ったテストも楽になる
 
-### API Response Format
+### API 応答の形式
 
-Use a consistent envelope for all API responses:
-- Include a success/status indicator
-- Include the data payload (nullable on error)
-- Include an error message field (nullable on success)
-- Include metadata for paginated responses (total, page, limit)
+すべての API 応答で同じ包み方をします。
+- 成功・状態を示す項目を入れる
+- データ本体を入れる（エラー時は null 可）
+- エラーメッセージの項目を入れる（成功時は null 可）
+- ページングする応答にはメタ情報（総件数、ページ番号、件数上限）を入れる

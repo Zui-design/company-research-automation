@@ -1,30 +1,30 @@
-# Hooks System
+# フックの仕組み
 
-## Hook Types
+## フックの種類
 
-- **PreToolUse**: Before tool execution (validation, parameter modification)
-- **PostToolUse**: After tool execution (auto-format, checks)
-- **Stop**: When session ends (final verification)
+- **PreToolUse**：ツールの実行前（検証、引数の修正）
+- **PostToolUse**：ツールの実行後（自動整形、チェック）
+- **Stop**：セッションの終了時（最終確認）
 
-## Auto-Accept Permissions
+## 権限の自動許可
 
-Use with caution:
-- Enable for trusted, well-defined plans
-- Disable for exploratory work
-- Never use dangerously-skip-permissions flag
-- Configure `permissions.allow` rules in `~/.claude/settings.json` (or a project's `.claude/settings.json`) instead
+慎重に使います。
+- 信頼できる、内容の決まった計画では有効にする
+- 探りながら進める作業では無効にする
+- dangerously-skip-permissions フラグは絶対に使わない
+- 代わりに `~/.claude/settings.json`（またはプロジェクトの `.claude/settings.json`）で `permissions.allow` のルールを設定する
 
-## TodoWrite Best Practices
+## TodoWrite の使い方
 
-Use TodoWrite tool to:
-- Track progress on multi-step tasks
-- Verify understanding of instructions
-- Enable real-time steering
-- Show granular implementation steps
+TodoWrite ツールは次の目的で使います。
+- 複数ステップの作業の進み具合を管理する
+- 指示を正しく理解しているか確かめる
+- 途中で方向修正できるようにする
+- 実装の細かい手順を見せる
 
-Todo list reveals:
-- Out of order steps
-- Missing items
-- Extra unnecessary items
-- Wrong granularity
-- Misinterpreted requirements
+Todo リストで次のことが見えるようになります。
+- 順番が間違っている手順
+- 抜けている項目
+- 余計な項目
+- 細かさが合っていない
+- 要件の読み違い

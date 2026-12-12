@@ -1,102 +1,94 @@
-# Coding Style
+# コーディングスタイル
 
-## Immutability (CRITICAL)
+## イミュータブル（最重要）
 
-ALWAYS create new objects, NEVER mutate existing ones:
+既存のオブジェクトは書き換えず、必ず新しいオブジェクトを作ります。
 
 ```
-// Pseudocode
-WRONG:  modify(original, field, value) → changes original in-place
-CORRECT: update(original, field, value) → returns new copy with change
+// 疑似コード
+誤り: modify(original, field, value) → original をその場で書き換える
+正しい: update(original, field, value) → 変更を反映した新しいコピーを返す
 ```
 
-Rationale: Immutable data prevents hidden side effects, makes debugging easier, and enables safe concurrency.
+理由：書き換えないデータは隠れた副作用を防ぎ、デバッグを楽にし、並行処理を安全にします。
 
-## Core Principles
+## 基本原則
 
-### KISS (Keep It Simple)
+### KISS（シンプルに保つ）
 
-- Prefer the simplest solution that actually works
-- Avoid premature optimization
-- Optimize for clarity over cleverness
+- 実際に動く中で最もシンプルな方法を選ぶ
+- 早すぎる最適化をしない
+- 巧妙さより分かりやすさを優先する
 
-### DRY (Don't Repeat Yourself)
+### DRY（同じことを繰り返さない）
 
-- Extract repeated logic into shared functions or utilities
-- Avoid copy-paste implementation drift
-- Introduce abstractions when repetition is real, not speculative
+- 繰り返し出てくる処理は共通の関数やユーティリティに切り出す
+- コピー＆ペーストで実装がずれていくのを避ける
+- 抽象化は、繰り返しが「起きそう」ではなく「実際に起きた」ときに入れる
 
-### YAGNI (You Aren't Gonna Need It)
+### YAGNI（今いらないものは作らない）
 
-- Do not build features or abstractions before they are needed
-- Avoid speculative generality
-- Start simple, then refactor when the pressure is real
-- No speculative abstraction before the second caller: no interface extracted
-  from a single implementation, no factory for one product, no config option
-  for a value that never varies. A deliberate boundary is not speculative: a
-  repository interface that isolates business logic from storage (see
-  `patterns.md`) earns its place at the first implementation
+- 必要になる前に機能や抽象化を作らない
+- 「いつか使うかも」の汎用化を避ける
+- シンプルに始め、本当に必要になってからリファクタリングする
+- 2つ目の呼び出し元が出るまで、推測で抽象化しない。実装が1つしかないのにインターフェースを切り出さない。作るものが1種類なのにファクトリーを作らない。変わらない値を設定項目にしない。ただし、意図して設ける境界は推測ではありません。業務ロジックを保存方法から切り離すリポジトリのインターフェース（`patterns.md` 参照）は、実装が1つ目の時点から置く価値があります
 
-## File Organization
+## ファイルの構成
 
-MANY SMALL FILES > FEW LARGE FILES:
-- High cohesion, low coupling
-- 200-400 lines typical, with 800 lines as a soft maintainability ceiling for source files
-- Test, generated, and vendored files may exceed the ceiling when their size is justified by their role
-- Extract utilities from large modules
-- Organize by feature/domain, not by type
+大きなファイルを少数より、小さなファイルを多数：
+- まとまりは強く、依存は弱く
+- 通常は200〜400行。ソースファイルは800行を保守性の目安上限とする
+- テスト、自動生成、外部から取り込んだファイルは、役割上必要なら上限を超えてよい
+- 大きなモジュールからユーティリティを切り出す
+- 種類別ではなく、機能・領域別に整理する
 
-## Error Handling
+## エラー処理
 
-ALWAYS handle errors comprehensively:
-- Handle errors explicitly at every level
-- Provide user-friendly error messages in UI-facing code
-- Log detailed error context on the server side
-- Never silently swallow errors
+エラーは必ず漏れなく処理します。
+- どの階層でもエラーを明示的に処理する
+- 画面に出るコードでは、利用者に分かるエラーメッセージを出す
+- サーバー側では、エラーの詳しい状況をログに残す
+- エラーを黙って握りつぶさない
 
-## Input Validation
+## 入力の検証
 
-ALWAYS validate at system boundaries:
-- Validate all user input before processing
-- Use schema-based validation where available
-- Fail fast with clear error messages
-- Never trust external data (API responses, user input, file content)
+システムの境界では必ず検証します。
+- ユーザー入力は処理の前にすべて検証する
+- 使えるならスキーマによる検証を使う
+- 分かりやすいエラーメッセージで早めに失敗させる
+- 外部のデータ（API の応答、ユーザー入力、ファイルの中身）を信用しない
 
-## Naming Conventions
+## 命名規則
 
-> **Language note**: This rule may be overridden by language-specific rules for
-> languages where a pattern is not idiomatic. Casing and framework-specific
-> prefixes belong to the applicable language or package rule.
+> **言語についての注意**：あるパターンがその言語の慣習に合わない場合、このルールは言語別のルールで上書きされることがあります。大文字・小文字の使い分けやフレームワーク固有の接頭辞は、該当する言語やパッケージのルールに従います。
 
-Language-independent:
+言語によらない原則：
 
-- Descriptive names: the name says what the thing holds or does, without a comment.
-- Boolean names read clearly as claims under the applicable language or package
-  convention.
-- Where the language draws the distinction, constants and types are visually
-  distinct from ordinary values in the form its language or package rule defines.
+- 説明的な名前：コメントがなくても、何を持つか・何をするかが名前で分かる
+- 真偽値の名前は、その言語やパッケージの慣習に沿って、はっきりした主張として読めるようにする
+- 言語に区別がある場合、定数や型は、その言語やパッケージのルールが定める形で、通常の値と見た目で区別する
 
-## Code Smells to Avoid
+## 避けるべきコードの臭い
 
-### Deep Nesting
+### 深い入れ子
 
-Prefer early returns over nested conditionals once the logic starts stacking.
+条件分岐が重なってきたら、入れ子にせず早期リターンを使います。
 
-### Magic Numbers
+### マジックナンバー
 
-Use named constants for meaningful thresholds, delays, and limits.
+意味のあるしきい値・待ち時間・上限には、名前付きの定数を使います。
 
-### Long Functions
+### 長い関数
 
-Split large functions into focused pieces with clear responsibilities.
+大きな関数は、責任のはっきりした小さな部品に分けます。
 
-## Code Quality Checklist
+## コード品質のチェックリスト
 
-Before marking work complete:
-- [ ] Code is readable and well-named
-- [ ] Functions are small (<50 lines)
-- [ ] Files are focused (<800 lines)
-- [ ] No deep nesting (>4 levels)
-- [ ] Proper error handling
-- [ ] No hardcoded values (use constants or config)
-- [ ] No mutation (immutable patterns used)
+完了とする前に確認します。
+- [ ] 読みやすく、名前が適切
+- [ ] 関数が小さい（50行未満）
+- [ ] ファイルがまとまっている（800行未満）
+- [ ] 入れ子が深すぎない（4段まで）
+- [ ] 適切にエラーを処理している
+- [ ] 値を直書きしていない（定数か設定を使う）
+- [ ] 値を書き換えていない（イミュータブルなパターンを使っている）

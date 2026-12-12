@@ -1,68 +1,68 @@
-# Agent Orchestration
+# エージェントの使い分け
 
-## Available Agents
+## 使えるエージェント
 
-ECC agents come either from the `ecc@ecc` plugin (plugin-scoped names, `ecc:<name>`) or from a manual install into `~/.claude/agents/` (bare names, `<name>`). Use the name that matches the install you have; the manual installer strips the `ecc:` prefix from copied files.
-They are invoked through the Agent tool with that `subagent_type`:
+ECC のエージェントは、`ecc@ecc` プラグインから入る場合（プラグイン名付きの `ecc:<name>`）と、`~/.claude/agents/` への手動インストールで入る場合（名前だけの `<name>`）があります。自分の導入方法に合う名前を使ってください。手動インストーラーはコピー時に `ecc:` の接頭辞を外します。
+呼び出しは Agent ツールで、その名前を `subagent_type` に指定します。
 
 ```text
 Agent(subagent_type: "ecc:planner", prompt: "...")
 ```
 
-| Agent | Purpose | When to Use |
+| エージェント | 役割 | 使う場面 |
 |-------|---------|-------------|
-| ecc:planner | Implementation planning | Complex features, refactoring |
-| ecc:architect | System design | Architectural decisions |
-| ecc:tdd-guide | Test-driven development | New features, bug fixes |
-| ecc:code-reviewer | Code review | After writing code |
-| ecc:security-reviewer | Security analysis | Before commits |
-| ecc:build-error-resolver | Fix build errors | When build fails |
-| ecc:e2e-runner | E2E testing | Critical user flows |
-| ecc:refactor-cleaner | Dead code cleanup | Code maintenance |
-| ecc:doc-updater | Documentation | Updating docs |
-| ecc:rust-reviewer | Rust code review | Rust projects |
-| ecc:harmonyos-app-resolver | HarmonyOS app development | HarmonyOS/ArkTS projects |
+| ecc:planner | 実装計画 | 複雑な機能、リファクタリング |
+| ecc:architect | システム設計 | 設計上の判断 |
+| ecc:tdd-guide | テスト駆動開発 | 新機能、バグ修正 |
+| ecc:code-reviewer | コードレビュー | コードを書いた後 |
+| ecc:security-reviewer | セキュリティ分析 | コミット前 |
+| ecc:build-error-resolver | ビルドエラーの修正 | ビルドが失敗したとき |
+| ecc:e2e-runner | E2E テスト | 重要なユーザー操作の流れ |
+| ecc:refactor-cleaner | 不要コードの整理 | コードの保守 |
+| ecc:doc-updater | ドキュメント | ドキュメントの更新 |
+| ecc:rust-reviewer | Rust のコードレビュー | Rust のプロジェクト |
+| ecc:harmonyos-app-resolver | HarmonyOS アプリ開発 | HarmonyOS/ArkTS のプロジェクト |
 
-For the full roster of 69 agents, see `/ecc:ecc-guide`.
+全69エージェントの一覧は `/ecc:ecc-guide` を参照してください。
 
-## Immediate Agent Usage
+## すぐにエージェントを使う場面
 
-No user prompt needed:
-1. Complex feature requests - Use **ecc:planner** agent
-2. Code just written/modified - Use **ecc:code-reviewer** agent
-3. Bug fix or new feature - Use **ecc:tdd-guide** agent
-4. Architectural decision - Use **ecc:architect** agent
+ユーザーの指示を待たずに使います。
+1. 複雑な機能の依頼 → **ecc:planner**
+2. コードを書いた・変更した直後 → **ecc:code-reviewer**
+3. バグ修正や新機能 → **ecc:tdd-guide**
+4. 設計上の判断 → **ecc:architect**
 
-## Parallel Task Execution
+## タスクの並列実行
 
-ALWAYS use parallel Task execution for independent operations:
+互いに独立した作業は、必ず並列で実行します。
 
 ```markdown
-# GOOD: Parallel execution
-Launch 3 agents in parallel:
-1. Agent 1: Security analysis of auth module
-2. Agent 2: Performance review of cache system
-3. Agent 3: Type checking of utilities
+# 良い例：並列実行
+3つのエージェントを同時に起動する
+1. エージェント1：認証モジュールのセキュリティ分析
+2. エージェント2：キャッシュ機構の性能レビュー
+3. エージェント3：ユーティリティの型チェック
 
-# BAD: Sequential when unnecessary
-First agent 1, then agent 2, then agent 3
+# 悪い例：不要な順番待ち
+エージェント1の後に2、その後に3
 ```
 
-## Delegation Completion Contract
+## 委任したときの完了ルール
 
-Applies to every agent at every depth (parent, child, grandchild):
+親・子・孫など、どの階層のエージェントにも当てはまります。
 
-1. **Your final message IS the deliverable.** Never end your turn with "waiting for background agents" — a spawned task is not a completed task. Ending your turn while children are running orphans their results (completed children cannot notify a parent whose turn has ended).
-2. **If you delegate, you own collection.** Wait for results, integrate them, then return. Fire-and-forget delegation is forbidden.
-3. **Decompose only when the work cannot fit in one context.** Do not re-delegate a task already sized for a single agent — depth is an outcome, not a plan.
+1. **最後のメッセージそのものが成果物です。** 「バックグラウンドのエージェントを待っています」でターンを終えてはいけません。起動しただけのタスクは完了したタスクではありません。子が動いている間にターンを終えると、その結果は行き場を失います（親のターンが終わっていると、完了した子は親に知らせられません）。
+2. **委任したら、結果の回収まで責任を持ちます。** 結果を待ち、まとめてから返します。投げっぱなしの委任は禁止です。
+3. **1つのコンテキストに収まらない作業だけを分割します。** すでに1エージェント分の大きさのタスクを、さらに委任し直してはいけません。階層の深さは結果であって、計画するものではありません。
 
-> Rationale: observed failure mode — research agents followed "Parallel Task Execution" above, spawned children, and returned "waiting" as their final answer. All children completed successfully but their results were orphaned. The parallel rule without a completion contract produces zombie tasks.
+> 理由：実際に起きた失敗です。調査エージェントが上の「並列実行」に従って子を起動し、「待機中」を最終回答として返しました。子はすべて正常に完了したのに、その結果は誰にも回収されませんでした。完了ルールなしの並列ルールは、放置されたタスクを生みます。
 
-## Multi-Perspective Analysis
+## 多角的な分析
 
-For complex problems, use split role sub-agents:
-- Factual reviewer
-- Senior engineer
-- Security expert
-- Consistency reviewer
-- Redundancy checker
+複雑な問題には、役割を分けたサブエージェントを使います。
+- 事実確認の担当
+- シニアエンジニア
+- セキュリティの専門家
+- 一貫性の確認担当
+- 重複の確認担当

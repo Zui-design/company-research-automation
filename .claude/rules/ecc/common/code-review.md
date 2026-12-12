@@ -1,126 +1,121 @@
-# Code Review Standards
+# コードレビューの基準
 
-## Purpose
+## 目的
 
-Code review ensures quality, security, and maintainability before code is merged. This rule defines when and how to conduct code reviews.
+コードレビューは、マージ前に品質・セキュリティ・保守性を確保するために行います。このルールは、いつ・どのようにレビューするかを定めます。
 
-## When to Review
+## レビューする場面
 
-**MANDATORY review triggers:**
+**必ずレビューする場面：**
 
-- After writing or modifying code
-- Before any commit to shared branches
-- When security-sensitive code is changed (auth, payments, user data)
-- When architectural changes are made
-- Before merging pull requests
+- コードを書いた・変更した後
+- 共有ブランチへコミットする前
+- セキュリティに関わるコード（認証、決済、ユーザーデータ）を変えたとき
+- 設計を変えたとき
+- プルリクエストをマージする前
 
-**Pre-Review Requirements:**
+**レビュー依頼の前に済ませること：**
 
-Before requesting review, ensure:
+- 自動チェック（CI/CD）がすべて通っている
+- マージの競合が解消されている
+- ブランチがマージ先の最新に追いついている
 
-- All automated checks (CI/CD) are passing
-- Merge conflicts are resolved
-- Branch is up to date with target branch
+## レビューのチェックリスト
 
-## Review Checklist
+完了とする前に確認します。
 
-Before marking code complete:
+- [ ] 読みやすく、名前が適切
+- [ ] 関数が1つのことに絞られている（50行未満）
+- [ ] ソースファイルがまとまっている（保守性の目安である800行以内。意図的に超える場合は理由がある）
+- [ ] 入れ子が深すぎない（4段まで）
+- [ ] エラーを明示的に処理している
+- [ ] 秘密情報や認証情報を直接書いていない
+- [ ] console.log やデバッグ用の記述が残っていない
+- [ ] 新しい機能にテストがある
+- [ ] テストカバレッジが80%以上
 
-- [ ] Code is readable and well-named
-- [ ] Functions are focused (<50 lines)
-- [ ] Source files are cohesive (under the 800-line soft maintainability ceiling, or include a reason for a deliberate exception)
-- [ ] No deep nesting (>4 levels)
-- [ ] Errors are handled explicitly
-- [ ] No hardcoded secrets or credentials
-- [ ] No console.log or debug statements
-- [ ] Tests exist for new functionality
-- [ ] Test coverage meets 80% minimum
+## セキュリティレビューが必要な場面
 
-## Security Review Triggers
+**次の場合は手を止めて security-reviewer エージェントを使います：**
 
-**STOP and use security-reviewer agent when:**
+- 認証・認可のコード
+- ユーザー入力の処理
+- データベースへのクエリ
+- ファイル操作
+- 外部 API の呼び出し
+- 暗号処理
+- 決済・金融のコード
 
-- Authentication or authorization code
-- User input handling
-- Database queries
-- File system operations
-- External API calls
-- Cryptographic operations
-- Payment or financial code
+## 指摘の重大度
 
-## Review Severity Levels
-
-| Level | Meaning | Action |
+| 重大度 | 意味 | 対応 |
 |-------|---------|--------|
-| CRITICAL | Security vulnerability or data loss risk | **BLOCK** - Must fix before merge |
-| HIGH | Bug or significant quality issue | **WARN** - Should fix before merge |
-| MEDIUM | Maintainability concern, including an unexplained source file over the soft 800-line ceiling | **INFO** - Consider fixing |
-| LOW | Style or minor suggestion | **NOTE** - Optional |
+| CRITICAL | セキュリティの脆弱性、データ消失のおそれ | **ブロック**：マージ前に必ず直す |
+| HIGH | バグ、または大きな品質問題 | **警告**：マージ前に直すべき |
+| MEDIUM | 保守性の懸念（理由なく800行の目安を超えたファイルを含む） | **情報**：直すことを検討 |
+| LOW | 書き方や軽微な提案 | **メモ**：任意 |
 
-## Agent Usage
+## 使うエージェント
 
-Use these agents for code review:
-
-| Agent | Purpose |
+| エージェント | 役割 |
 |-------|---------|
-| **code-reviewer** | General code quality, patterns, best practices |
-| **security-reviewer** | Security vulnerabilities, OWASP Top 10 |
-| **typescript-reviewer** | TypeScript/JavaScript specific issues |
-| **python-reviewer** | Python specific issues |
-| **go-reviewer** | Go specific issues |
-| **rust-reviewer** | Rust specific issues |
+| **code-reviewer** | 全般的なコード品質、パターン、ベストプラクティス |
+| **security-reviewer** | セキュリティの脆弱性、OWASP Top 10 |
+| **typescript-reviewer** | TypeScript/JavaScript 特有の問題 |
+| **python-reviewer** | Python 特有の問題 |
+| **go-reviewer** | Go 特有の問題 |
+| **rust-reviewer** | Rust 特有の問題 |
 
-## Review Workflow
+## レビューの手順
 
 ```
-1. Run git diff to understand changes
-2. Check security checklist first
-3. Review code quality checklist
-4. Run relevant tests
-5. Verify coverage >= 80%
-6. Use appropriate agent for detailed review
+1. git diff で変更内容を把握する
+2. 最初にセキュリティのチェックリストを確認する
+3. コード品質のチェックリストを確認する
+4. 関係するテストを実行する
+5. カバレッジが80%以上か確認する
+6. 必要に応じて適切なエージェントで詳しくレビューする
 ```
 
-## Common Issues to Catch
+## よくある問題
 
-### Security
+### セキュリティ
 
-- Hardcoded credentials (API keys, passwords, tokens)
-- SQL injection (string concatenation in queries)
-- XSS vulnerabilities (unescaped user input)
-- Path traversal (unsanitized file paths)
-- CSRF protection missing
-- Authentication bypasses
+- 認証情報の直書き（API キー、パスワード、トークン）
+- SQL インジェクション（クエリを文字列連結で作っている）
+- XSS の脆弱性（ユーザー入力をエスケープしていない）
+- パストラバーサル（ファイルパスを検証していない）
+- CSRF 対策がない
+- 認証のすり抜け
 
-### Code Quality
+### コード品質
 
-- Large functions (>50 lines) - split into smaller
-- Large files (>800 lines) - extract modules
-- Deep nesting (>4 levels) - use early returns
-- Missing error handling - handle explicitly
-- Mutation patterns - prefer immutable operations
-- Missing tests - add test coverage
-- Symptom-level bug fix - check the function's other callers; a guard in the
-  shared function beats a guard repeated in each caller
+- 大きすぎる関数（50行超）→ 小さく分ける
+- 大きすぎるファイル（800行超）→ モジュールに切り出す
+- 深い入れ子（4段超）→ 早期リターンを使う
+- エラー処理がない → 明示的に処理する
+- 値の書き換え → 書き換えない（イミュータブルな）操作を優先する
+- テストがない → テストを追加する
+- 症状だけを直すバグ修正 → その関数の他の呼び出し元も確認する。呼び出し元ごとに対策を重ねるより、共有関数の中で1回対策するほうがよい
 
-### Performance
+### パフォーマンス
 
-- N+1 queries - use JOINs or batching
-- Missing pagination - add LIMIT to queries
-- Unbounded queries - add constraints
-- Missing caching - cache expensive operations
+- N+1 クエリ → JOIN か一括取得を使う
+- ページングがない → クエリに LIMIT を付ける
+- 上限のないクエリ → 条件を付ける
+- キャッシュがない → 重い処理はキャッシュする
 
-## Approval Criteria
+## 承認の基準
 
-- **Approve**: No CRITICAL or HIGH issues
-- **Warning**: Only HIGH issues (merge with caution)
-- **Block**: CRITICAL issues found
+- **承認**：CRITICAL も HIGH もない
+- **警告**：HIGH のみ（注意してマージ）
+- **ブロック**：CRITICAL がある
 
-## Integration with Other Rules
+## 他のルールとの関係
 
-This rule works with:
+このルールは次と組み合わせて使います。
 
-- [testing.md](testing.md) - Test coverage requirements
-- [security.md](security.md) - Security checklist
-- [git-workflow.md](git-workflow.md) - Commit standards
-- [agents.md](agents.md) - Agent delegation
+- [testing.md](testing.md)：テストカバレッジの要件
+- [security.md](security.md)：セキュリティのチェックリスト
+- [git-workflow.md](git-workflow.md)：コミットの基準
+- [agents.md](agents.md)：エージェントへの委任
