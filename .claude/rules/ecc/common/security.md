@@ -1,29 +1,28 @@
-# Security Guidelines
+# セキュリティの指針
 
-## Mandatory Security Checks
+## 必須のセキュリティチェック
 
-Before ANY commit:
-- [ ] No hardcoded secrets (API keys, passwords, tokens)
-- [ ] All user inputs validated
-- [ ] SQL injection prevention (parameterized queries)
-- [ ] XSS prevention (sanitized HTML)
-- [ ] CSRF protection enabled
-- [ ] Authentication/authorization verified
-- [ ] Rate limiting on all endpoints
-- [ ] Error messages don't leak sensitive data
+どのコミットの前にも確認します。
+- [ ] 秘密情報（API キー、パスワード、トークン）を直書きしていない
+- [ ] ユーザー入力をすべて検証している
+- [ ] SQL インジェクションを防いでいる（パラメータ化クエリ）
+- [ ] XSS を防いでいる（HTML を無害化している）
+- [ ] CSRF 対策を有効にしている
+- [ ] 認証・認可を確認している
+- [ ] すべてのエンドポイントに回数制限がある
+- [ ] エラーメッセージから機密情報が漏れない
 
-## Secret Management
+## 秘密情報の管理
 
-- NEVER hardcode secrets in source code
-- ALWAYS use environment variables or a secret manager
-- Validate that required secrets are present at startup
-- Rotate any secrets that may have been exposed
+- ソースコードに秘密情報を絶対に直書きしない
+- 必ず環境変数か秘密情報の管理サービスを使う
+- 必要な秘密情報が揃っているか、起動時に確認する
+- 漏れた可能性のある秘密情報は作り直す（ローテーションする）
 
-## Security Response Protocol
+## セキュリティ問題が見つかったときの対応
 
-If security issue found:
-1. STOP immediately
-2. Use **security-reviewer** agent
-3. Fix CRITICAL issues before continuing
-4. Rotate any exposed secrets
-5. Review entire codebase for similar issues
+1. すぐに作業を止める
+2. **security-reviewer** エージェントを使う
+3. CRITICAL の問題を直してから作業を続ける
+4. 漏れた秘密情報を作り直す
+5. コード全体に同じ問題がないか確認する

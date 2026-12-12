@@ -1,44 +1,44 @@
-# Development Workflow
+# 開発の進め方
 
-> This file extends [common/git-workflow.md](./git-workflow.md) with the full feature development process that happens before git operations.
+> このファイルは [common/git-workflow.md](./git-workflow.md) を補うもので、Git 操作の前に行う機能開発の全工程を定めます。
 
-The Feature Implementation Workflow describes the development pipeline: research, planning, TDD, code review, and then committing to git.
+機能実装の流れは、調査 → 計画 → TDD → コードレビュー → Git へのコミット、という開発の工程を表します。
 
-## Feature Implementation Workflow
+## 機能実装の流れ
 
-0. **Research & Reuse** _(mandatory before any new implementation)_
-   - **GitHub code search first:** Run `gh search repos` and `gh search code` to find existing implementations, templates, and patterns before writing anything new.
-   - **Library docs second:** Use Context7 or primary vendor docs to confirm API behavior, package usage, and version-specific details before implementing.
-   - **Exa only when the first two are insufficient:** Use Exa for broader web research or discovery after GitHub search and primary docs.
-   - **Check package registries:** Search npm, PyPI, crates.io, and other registries before writing utility code. Prefer battle-tested libraries over hand-rolled solutions.
-   - **Search for adaptable implementations:** Look for open-source projects that solve 80%+ of the problem and can be forked, ported, or wrapped.
-   - Prefer adopting or porting a proven approach over writing net-new code when it meets the requirement.
+0. **調査と再利用**（新しく実装する前に必ず行う）
+   - **まず GitHub のコード検索：** 新しく書く前に `gh search repos` と `gh search code` を実行し、既存の実装・テンプレート・パターンを探す。
+   - **次にライブラリのドキュメント：** 実装前に Context7 か提供元の公式ドキュメントで、API の挙動、パッケージの使い方、バージョンごとの違いを確認する。
+   - **Exa はこの2つで足りないときだけ：** GitHub 検索と公式ドキュメントの後で、より広い Web 調査に Exa を使う。
+   - **パッケージレジストリを確認：** ユーティリティを書く前に npm、PyPI、crates.io などを探す。自作より、実績のあるライブラリを優先する。
+   - **流用できる実装を探す：** 問題の8割以上を解決していて、フォーク・移植・ラップできるオープンソースを探す。
+   - 要件を満たすなら、ゼロから書くより、実績のある方法を採用・移植することを優先する。
 
-1. **Plan First**
-   - Use **planner** agent to create implementation plan
-   - Generate planning docs before coding: PRD, architecture, system_design, tech_doc, task_list
-   - Identify dependencies and risks
-   - Break down into phases
+1. **まず計画**
+   - **planner** エージェントで実装計画を作る
+   - コーディング前に計画文書を作る：PRD、アーキテクチャ、システム設計、技術文書、タスク一覧
+   - 依存関係とリスクを洗い出す
+   - 段階に分ける
 
-2. **TDD Approach**
-   - Use **tdd-guide** agent
-   - Write tests first (RED)
-   - Implement to pass tests (GREEN)
-   - Refactor (IMPROVE)
-   - Verify 80%+ coverage
+2. **TDD で進める**
+   - **tdd-guide** エージェントを使う
+   - 先にテストを書く（RED）
+   - テストが通るように実装する（GREEN）
+   - リファクタリングする（IMPROVE）
+   - カバレッジ80%以上を確認する
 
-3. **Code Review**
-   - Use **code-reviewer** agent immediately after writing code
-   - Address CRITICAL and HIGH issues
-   - Fix MEDIUM issues when possible
+3. **コードレビュー**
+   - コードを書いたらすぐに **code-reviewer** エージェントを使う
+   - CRITICAL と HIGH の指摘に対応する
+   - MEDIUM の指摘もできるだけ直す
 
-4. **Commit & Push**
-   - Detailed commit messages
-   - Follow conventional commits format
-   - See [git-workflow.md](./git-workflow.md) for commit message format and PR process
+4. **コミットと push**
+   - 詳しいコミットメッセージを書く
+   - Conventional Commits の形式に従う
+   - コミットメッセージの形式と PR の手順は [git-workflow.md](./git-workflow.md) を参照
 
-5. **Pre-Review Checks**
-   - Verify all automated checks (CI/CD) are passing
-   - Resolve any merge conflicts
-   - Ensure branch is up to date with target branch
-   - Only request review after these checks pass
+5. **レビュー依頼前のチェック**
+   - 自動チェック（CI/CD）がすべて通っているか確認する
+   - マージの競合を解消する
+   - ブランチをマージ先の最新に追いつかせる
+   - これらが済んでからレビューを依頼する

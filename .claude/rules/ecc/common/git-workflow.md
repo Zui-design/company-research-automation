@@ -1,24 +1,24 @@
-# Git Workflow
+# Git の運用
 
-## Commit Message Format
+## コミットメッセージの形式
 ```
 <type>: <description>
 
 <optional body>
 ```
 
-Types: feat, fix, refactor, docs, test, chore, perf, ci
+type の種類：feat、fix、refactor、docs、test、chore、perf、ci
 
-Note: ECC-managed installs set `"includeCoAuthoredBy": false` in `~/.claude/settings.json`, so commits carry no `Co-Authored-By` trailer by default. To keep Claude attribution, set `"includeCoAuthoredBy": true` or configure `attribution`; ECC never overwrites an explicit choice.
+注意：ECC が管理するインストールでは `~/.claude/settings.json` に `"includeCoAuthoredBy": false` が設定されるため、既定ではコミットに `Co-Authored-By` 行が付きません。Claude の共同作成者表記を残したい場合は `"includeCoAuthoredBy": true` にするか `attribution` を設定してください。ECC は明示的に設定された値を上書きしません。
 
-## Pull Request Workflow
+## プルリクエストの手順
 
-When creating PRs:
-1. Analyze full commit history (not just latest commit)
-2. Use `git diff [base-branch]...HEAD` to see all changes
-3. Draft comprehensive PR summary
-4. Include test plan with TODOs
-5. Push with `-u` flag if new branch
+PR を作るとき：
+1. 最新のコミットだけでなく、コミット履歴全体を確認する
+2. `git diff [base-branch]...HEAD` ですべての変更を確認する
+3. 漏れのない PR の要約を書く
+4. TODO 付きのテスト計画を入れる
+5. 新しいブランチなら `-u` を付けて push する
 
-> For the full development process (planning, TDD, code review) before git operations,
-> see [development-workflow.md](./development-workflow.md).
+> Git 操作の前に行う開発の全工程（計画、TDD、コードレビュー）は
+> [development-workflow.md](./development-workflow.md) を参照してください。
