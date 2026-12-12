@@ -27,6 +27,8 @@
     {
       "parameters": {
         "url": "https://api.edinet-fsa.go.jp/api/v2/documents.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
@@ -37,10 +39,6 @@
             {
               "name": "type",
               "value": "2"
-            },
-            {
-              "name": "Subscription-Key",
-              "value": "YOUR_EDINET_API_KEY"
             }
           ]
         },
@@ -53,7 +51,13 @@
         32
       ],
       "id": "9a367933-49f6-4582-9575-471b60cbc83d",
-      "name": "HTTP Request"
+      "name": "HTTP Request",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "EDINET API"
+        }
+      }
     },
     {
       "parameters": {
@@ -115,16 +119,14 @@
     {
       "parameters": {
         "url": "=https://api.edinet-fsa.go.jp/api/v2/documents/{{ $json.docID }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
             {
               "name": "type",
               "value": "5"
-            },
-            {
-              "name": "Subscription-Key",
-              "value": "YOUR_EDINET_API_KEY"
             }
           ]
         },
@@ -143,7 +145,13 @@
         224
       ],
       "id": "52c20637-29f7-4b4a-a1ac-88ca6e646faa",
-      "name": "HTTP Request1"
+      "name": "HTTP Request1",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "EDINET API"
+        }
+      }
     },
     {
       "parameters": {},

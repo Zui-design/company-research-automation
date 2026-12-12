@@ -34,7 +34,7 @@
       "name": "Anthropic Chat Model",
       "credentials": {
         "anthropicApi": {
-          "id": "UPhim21tL4T20Tci",
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
           "name": "Anthropic account 2"
         }
       }
@@ -86,7 +86,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "tavilyApi": {
-          "id": "D2RMc0nwKk8nuBPP",
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
           "name": "Tavily account"
         }
       }
@@ -131,7 +131,7 @@
       "name": "Anthropic Chat Model1",
       "credentials": {
         "anthropicApi": {
-          "id": "UPhim21tL4T20Tci",
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
           "name": "Anthropic account 2"
         }
       }
@@ -329,7 +329,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "RxcMNb0chrfLzKWE",
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
           "name": "Google Sheets account"
         }
       }
