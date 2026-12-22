@@ -1,0 +1,107 @@
+{
+  "updated_at": "2026-12-14",
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "引き継ぎファイル・完成条件・CLAUDE.md の目次を追加する",
+      "status": "in_progress",
+      "acceptance": [],
+      "source": "プロジェクトのスレッド（ハーネス設計の取り入れ）",
+      "evidence": "",
+      "notes": "PR のマージで done にする"
+    },
+    {
+      "id": "T-002",
+      "title": "完成条件の【要追記】項目を埋める",
+      "status": "in_progress",
+      "acceptance": [
+        "A4",
+        "B2",
+        "B5",
+        "B6",
+        "C2",
+        "C3",
+        "C4",
+        "D3",
+        "E"
+      ],
+      "source": "evals/acceptance.md",
+      "evidence": "",
+      "notes": "基準の値は 2026-12-14 にユーザーが承認。PR #4 のマージで done にする"
+    },
+    {
+      "id": "T-003",
+      "title": "スプレッドシートの url 列に出典URLを書き込む",
+      "status": "todo",
+      "acceptance": [
+        "C1"
+      ],
+      "source": "company-research-automation.json（Append or update row in sheet に url のマッピングがない）",
+      "evidence": "",
+      "notes": "Tavily の検索結果の URL を使う想定。分析に使うのは results[0] のみ（B5）"
+    },
+    {
+      "id": "T-004",
+      "title": "提案条件やスコアの評価軸を、志望業界に合わせて切り替えられるようにする",
+      "status": "todo",
+      "acceptance": [],
+      "source": "README.md「今後の展望」",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "T-005",
+      "title": "分析結果を比較しやすい形で可視化する",
+      "status": "todo",
+      "acceptance": [],
+      "source": "README.md「今後の展望」",
+      "evidence": "",
+      "notes": ""
+    },
+    {
+      "id": "T-006",
+      "title": "riyuu に当てはまる提案条件（BtoB・高シェア・独自技術）を書かせる",
+      "status": "todo",
+      "acceptance": [
+        "A4"
+      ],
+      "source": "evals/acceptance.md A4",
+      "evidence": "",
+      "notes": "① 企業提案のプロンプトを変更"
+    },
+    {
+      "id": "T-007",
+      "title": "情報がない項目は「不明（検索結果に記載なし）」と書かせる",
+      "status": "todo",
+      "acceptance": [
+        "B6"
+      ],
+      "source": "evals/acceptance.md B6",
+      "evidence": "",
+      "notes": "⑤ 企業分析のプロンプトを変更"
+    },
+    {
+      "id": "T-008",
+      "title": "source_date 列を追加し、記事の年月を書き込む",
+      "status": "todo",
+      "acceptance": [
+        "C3",
+        "C4"
+      ],
+      "source": "evals/acceptance.md C3",
+      "evidence": "",
+      "notes": "分からなければ「不明」"
+    },
+    {
+      "id": "T-009",
+      "title": "エラー時も処理を続け、失敗した企業をシートに「取得失敗」と残す",
+      "status": "todo",
+      "acceptance": [
+        "D3"
+      ],
+      "source": "evals/acceptance.md D3",
+      "evidence": "",
+      "notes": "今は再試行後も失敗すると残りの企業が処理されない"
+    }
+  ]
+}
